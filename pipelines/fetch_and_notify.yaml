@@ -1,0 +1,15 @@
+name: Fetch HN Top Stories and Save
+steps:
+  - name: Fetch Top Stories
+    node: http_request
+    config:
+      url: https://hacker-news.firebaseio.com/v0/topstories.json
+      method: GET
+  - name: Take Top 10
+    node: transform
+    config:
+      expression: "data[:10]"
+  - name: Save to File
+    node: file_write
+    config:
+      path: output/top_stories.json
